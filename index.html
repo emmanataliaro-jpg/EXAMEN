@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Vehículos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Control de Vehículos</h1>
+    </header>
+
+    <section class="form-section">
+      <form id="vehicle-form">
+        <div class="form-grid">
+          <label>
+            Código
+            <input type="text" id="code" placeholder="Código del vehículo" />
+            <span class="error" id="code-error"></span>
+          </label>
+          <label>
+            Marca
+            <input type="text" id="brand" placeholder="Marca" />
+            <span class="error" id="brand-error"></span>
+          </label>
+          <label>
+            Modelo
+            <input type="text" id="model" placeholder="Modelo" />
+            <span class="error" id="model-error"></span>
+          </label>
+          <label>
+            Año
+            <input type="number" id="year" placeholder="Año" min="2000" />
+            <span class="error" id="year-error"></span>
+          </label>
+          <label>
+            Precio
+            <input type="number" id="price" placeholder="Precio" step="0.01" min="0" />
+            <span class="error" id="price-error"></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-button">Guardar vehículo</button>
+          <button type="button" id="cancel-button" class="secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="summary-section">
+      <div class="summary-card">
+        <span>Vehículos registrados</span>
+        <strong id="vehicle-count">0</strong>
+      </div>
+      <div class="summary-card">
+        <span>Valor total del inventario</span>
+        <strong id="inventory-total">L. 0.00</strong>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <h2>Inventario de vehículos</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Marca</th>
+              <th>Modelo</th>
+              <th>Año</th>
+              <th>Precio</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="vehicle-table-body">
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-message" id="empty-message">No hay vehículos registrados.</p>
+    </section>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
